@@ -1,0 +1,13 @@
+import os
+from PIL import Image
+
+directory = '.'  # Current directory, or specify a path like '/path/to/folder'
+
+for filename in os.listdir(directory):
+    if filename.lower().endswith('.webp'):
+        input_path = os.path.join(directory, filename)
+        output_path = os.path.join(directory, filename.rsplit('.', 1)[0] + '.jpg')
+        
+        img = Image.open(input_path).convert('RGB')
+        img.save(output_path, 'JPEG', quality=95)
+        print(f'Converted: {filename} -> {os.path.basename(output_path)}')
